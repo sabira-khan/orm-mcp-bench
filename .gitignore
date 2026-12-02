@@ -1,0 +1,8 @@
+.venv/
+.uv-cache/
+.env
+data/*.sqlite
+results/raw/
+__pycache__/
+app/vendor/
+app/.env
