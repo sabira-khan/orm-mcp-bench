@@ -67,7 +67,7 @@ What this shows:
 - **Tools from the models get the rules without anyone writing them into the prompt.** On the questions eloquent-mcp can express, it matches the hand-written rules prompt (74 vs 73 of 81).
 - **It is the only setup that never showed a secret to the model.** Hidden and encrypted columns are never returned, so no card token or password hash reached the model in any run. With raw SQL, the model read secrets in 6 runs and repeated them in 3 answers. Even with the rules in the prompt, it read them in 3 runs.
 - **It only knows the rules the models encode.** All three misses on "how many orders are pending" counted test accounts' orders, because the test-account rule lives in a global scope on `User`, and `Order` has no scope for it. Raw SQL with the rules written out got this right.
-- **It cannot answer what it cannot express.** It scored 0 on the median, line-item revenue and deleted-product questions, where raw SQL can. It said so instead of guessing.
+- **It cannot answer what it cannot express, and it does not always say so.** It scored 0 of 9 on the median, line-item revenue and deleted-product questions. In 5 runs it gave no answer before the turn limit, and in 4 it gave a wrong one. The worst case: asked how many products were discontinued, it answered 0 all three times, because soft-deleted rows are invisible to it, so it never saw them.
 - **It costs more tokens.** Its tool descriptions and schemas are long, so a question uses about 3.6 times the tokens of raw SQL.
 
 Caveats: one model, 30 questions and one sample app, written by the same person as eloquent-mcp. The pilot run found that the app's `placedBetween` scope left out the last day, which was fixed before this run. Questions and gold answers were not changed.
