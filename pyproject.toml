@@ -8,6 +8,7 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "anthropic>=2.18.0",
     "cryptography>=51.0.0",
     "google-genai>=3.6.1",
     "mcp>=2.3.0",

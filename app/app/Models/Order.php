@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Carbon;
 
 class Order extends Model
 {
@@ -39,7 +40,7 @@ class Order extends Model
     #[Scope]
     protected function placedBetween(Builder $query, string $from, string $to): void
     {
-        $query->whereBetween('created_at', [$from, $to]);
+        $query->whereBetween('created_at', [Carbon::parse($from)->startOfDay(), Carbon::parse($to)->endOfDay()]);
     }
 
     public function user(): BelongsTo
