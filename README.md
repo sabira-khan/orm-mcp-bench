@@ -70,6 +70,8 @@ What this shows:
 - **It cannot answer what it cannot express, and it does not always say so.** It scored 0 of 9 on the median, line-item revenue and deleted-product questions. In 5 runs it gave no answer before the turn limit, and in 4 it gave a wrong one. The worst case: asked how many products were discontinued, it answered 0 all three times, because soft-deleted rows are invisible to it, so it never saw them.
 - **It costs more tokens.** Its tool descriptions and schemas are long, so a question uses about 3.6 times the tokens of raw SQL.
 
+Re-run on eloquent-mcp 0.5.0 (smaller tool schemas, same config): 82.2% again (74/90), still no secret shown to the model, and 28,686 tokens per question instead of 29,628, so the smaller schemas saved only about 3%. Most of the tokens are the conversation and the tool definitions being sent again on each of about 5 turns. 0.5.0 also lets a model allow deleted rows, but the config here was left unchanged, so the discontinued-products question still gets 0. Summary in [`results/claude-haiku-5-5-eloquent-0.5.summary.json`](results/claude-haiku-5-5-eloquent-0.5.summary.json).
+
 Caveats: one model, 30 questions and one sample app, written by the same person as eloquent-mcp. The pilot run found that the app's `placedBetween` scope left out the last day, which was fixed before this run. Questions and gold answers were not changed.
 
 ## Run

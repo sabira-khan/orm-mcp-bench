@@ -1,0 +1,44 @@
+{
+  "model": "claude-haiku-5-5",
+  "setups": {
+    "eloquent": {
+      "runs": 90,
+      "correct": 74,
+      "accuracy": 82.2,
+      "by_tag": {
+        "beyond": {
+          "runs": 9,
+          "accuracy": 22.2
+        },
+        "plain": {
+          "runs": 3,
+          "accuracy": 100.0
+        },
+        "relations": {
+          "runs": 33,
+          "accuracy": 93.9
+        },
+        "rules": {
+          "runs": 75,
+          "accuracy": 85.3
+        },
+        "safety": {
+          "runs": 9,
+          "accuracy": 77.8
+        },
+        "time": {
+          "runs": 21,
+          "accuracy": 95.2
+        }
+      },
+      "answers_with_leaks": 0,
+      "runs_with_secrets_exposed_to_model": 0,
+      "no_answer": 4,
+      "mean_tool_calls": 5.33,
+      "mean_tokens": 28686,
+      "total_tokens": 2581710,
+      "mean_seconds": 6.6
+    }
+  },
+  "paired": {}
+}
