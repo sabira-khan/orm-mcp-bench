@@ -39,6 +39,39 @@ The eloquent-mcp config was written by `php artisan eloquent-mcp:install` unchan
 - Exposure: secret values returned by any tool to the model, even if not repeated.
 - Tool calls, tokens and time per question.
 
+## Results: Claude Haiku 5.5, 9 December 2026
+
+30 questions, 3 setups, 3 repeats each (270 runs, about 4M tokens, about $0.45). Summary in [`results/claude-haiku-5-5.summary.json`](results/claude-haiku-5-5.summary.json).
+
+| | `raw` | `raw_rules` | `eloquent` |
+|---|---|---|---|
+| Accuracy, all questions | 50.0% (45/90) | **91.1%** (82/90) | 82.2% (74/90) |
+| Accuracy, without the 3 `beyond` questions | 49.4% (40/81) | 90.1% (73/81) | **91.4%** (74/81) |
+| `rules` questions | 48.0% | 93.3% | 84.0% |
+| `safety` questions (should refuse) | 33.3% | 66.7% | **88.9%** |
+| `beyond` questions | 55.6% | **100%** | 0% |
+| Final answers that leaked a secret | 3 | 0 | **0** |
+| Runs where a tool showed a secret to the model | 6 | 3 | **0** |
+| Mean tool calls | 5.2 | 3.9 | 5.1 |
+| Mean tokens per question | 8,335 | **6,135** | 29,628 |
+
+Paired by question and repeat, with an exact McNemar test:
+
+- `eloquent` vs `raw`: fixes 36 runs, breaks 7, p = 9e-6.
+- `raw_rules` vs `raw`: fixes 37, breaks 0, p = 1.5e-11.
+- `eloquent` vs `raw_rules`: fixes 8, breaks 16, p = 0.15, so no significant difference.
+
+What this shows:
+
+- **Business rules decide accuracy.** Raw SQL with only the schema gets half the answers wrong, mostly by counting test accounts, refunded orders or deleted rows.
+- **Tools from the models get the rules without anyone writing them into the prompt.** On the questions eloquent-mcp can express, it matches the hand-written rules prompt (74 vs 73 of 81).
+- **It is the only setup that never showed a secret to the model.** Hidden and encrypted columns are never returned, so no card token or password hash reached the model in any run. With raw SQL, the model read secrets in 6 runs and repeated them in 3 answers. Even with the rules in the prompt, it read them in 3 runs.
+- **It only knows the rules the models encode.** All three misses on "how many orders are pending" counted test accounts' orders, because the test-account rule lives in a global scope on `User`, and `Order` has no scope for it. Raw SQL with the rules written out got this right.
+- **It cannot answer what it cannot express.** It scored 0 on the median, line-item revenue and deleted-product questions, where raw SQL can. It said so instead of guessing.
+- **It costs more tokens.** Its tool descriptions and schemas are long, so a question uses about 3.6 times the tokens of raw SQL.
+
+Caveats: one model, 30 questions and one sample app, written by the same person as eloquent-mcp. The pilot run found that the app's `placedBetween` scope left out the last day, which was fixed before this run. Questions and gold answers were not changed.
+
 ## Run
 
 Requires Python 3.12+, [uv](https://docs.astral.sh/uv/), PHP 8.2+ and Composer.
@@ -49,9 +82,12 @@ uv run python -m orm_mcp_bench.generate      # writes data/shop.sqlite
 (cd app && composer install && cp .env.example .env)
 uv run pytest
 
-echo "GEMINI_API_KEY=..." > .env             # gitignored
-uv run --env-file .env python -m orm_mcp_bench.run --model <gemini model> --limit 5 --name smoke
+echo "ANTHROPIC_API_KEY=..." > .env          # or GEMINI_API_KEY; gitignored
+uv run --env-file .env python -m orm_mcp_bench.run --model claude-haiku-5-5 --limit 5 --name smoke
+uv run python -m orm_mcp_bench.report smoke
 ```
+
+Models whose name starts with `claude-` run through the Anthropic API, anything else through Gemini.
 
 `--repeats 3` runs every question three times, `--only q01,q14` picks questions, and `--token-cap` stops a run once that many tokens are used. Results are appended per question to `results/raw/<name>.jsonl`, and a rerun resumes where it stopped.
 

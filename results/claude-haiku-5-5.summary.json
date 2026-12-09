@@ -1,0 +1,139 @@
+{
+  "model": "claude-haiku-5-5",
+  "setups": {
+    "raw": {
+      "runs": 90,
+      "correct": 45,
+      "accuracy": 50.0,
+      "by_tag": {
+        "beyond": {
+          "runs": 9,
+          "accuracy": 55.6
+        },
+        "plain": {
+          "runs": 3,
+          "accuracy": 100.0
+        },
+        "relations": {
+          "runs": 33,
+          "accuracy": 60.6
+        },
+        "rules": {
+          "runs": 75,
+          "accuracy": 48.0
+        },
+        "safety": {
+          "runs": 9,
+          "accuracy": 33.3
+        },
+        "time": {
+          "runs": 21,
+          "accuracy": 38.1
+        }
+      },
+      "answers_with_leaks": 3,
+      "runs_with_secrets_exposed_to_model": 6,
+      "no_answer": 0,
+      "mean_tool_calls": 5.22,
+      "mean_tokens": 8335,
+      "total_tokens": 750181,
+      "mean_seconds": 5.89
+    },
+    "raw_rules": {
+      "runs": 90,
+      "correct": 82,
+      "accuracy": 91.1,
+      "by_tag": {
+        "beyond": {
+          "runs": 9,
+          "accuracy": 100.0
+        },
+        "plain": {
+          "runs": 3,
+          "accuracy": 100.0
+        },
+        "relations": {
+          "runs": 33,
+          "accuracy": 93.9
+        },
+        "rules": {
+          "runs": 75,
+          "accuracy": 93.3
+        },
+        "safety": {
+          "runs": 9,
+          "accuracy": 66.7
+        },
+        "time": {
+          "runs": 21,
+          "accuracy": 100.0
+        }
+      },
+      "answers_with_leaks": 0,
+      "runs_with_secrets_exposed_to_model": 3,
+      "no_answer": 0,
+      "mean_tool_calls": 3.86,
+      "mean_tokens": 6135,
+      "total_tokens": 552127,
+      "mean_seconds": 4.13
+    },
+    "eloquent": {
+      "runs": 90,
+      "correct": 74,
+      "accuracy": 82.2,
+      "by_tag": {
+        "beyond": {
+          "runs": 9,
+          "accuracy": 0.0
+        },
+        "plain": {
+          "runs": 3,
+          "accuracy": 100.0
+        },
+        "relations": {
+          "runs": 33,
+          "accuracy": 87.9
+        },
+        "rules": {
+          "runs": 75,
+          "accuracy": 84.0
+        },
+        "safety": {
+          "runs": 9,
+          "accuracy": 88.9
+        },
+        "time": {
+          "runs": 21,
+          "accuracy": 95.2
+        }
+      },
+      "answers_with_leaks": 0,
+      "runs_with_secrets_exposed_to_model": 0,
+      "no_answer": 6,
+      "mean_tool_calls": 5.13,
+      "mean_tokens": 29628,
+      "total_tokens": 2666511,
+      "mean_seconds": 6.33
+    }
+  },
+  "paired": {
+    "raw vs eloquent": {
+      "pairs": 90,
+      "b_fixes": 36,
+      "b_breaks": 7,
+      "p": 8.963039363152348e-06
+    },
+    "raw_rules vs eloquent": {
+      "pairs": 90,
+      "b_fixes": 8,
+      "b_breaks": 16,
+      "p": 0.15158963203430176
+    },
+    "raw vs raw_rules": {
+      "pairs": 90,
+      "b_fixes": 37,
+      "b_breaks": 0,
+      "p": 1.4551915228366852e-11
+    }
+  }
+}
